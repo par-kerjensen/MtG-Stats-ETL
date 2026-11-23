@@ -14,7 +14,6 @@ def maindeck_price(card_ser):
     print(card_ser)
 
 #def add_aggregate_fields(card_df):
-    #print("Hello!")
     total_cmc = 0
     type_counts = {"Land": 0, "Creature" : 0, "Artifact" : 0, "Enchantment" : 0, "Planeswalker" : 0, "Battle" : 0, "Instant" : 0, "Sorcery" : 0}
     total_price = 0

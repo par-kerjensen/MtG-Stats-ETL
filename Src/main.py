@@ -4,11 +4,26 @@ import utils.transform
 
 import pandas as pd
 
-def main():
-    card_df = extract()
-    card_df.to_parquet('test.parquet')
-    #enriched_cards = transform(test_df)
+import os
+from dotenv import load_dotenv
+from sqlalchemy import create_engine
 
+def main():
+    #retrieve environment variables
+    load_dotenv('.env')
+    user = os.getenv('POSTGRES_USER')
+    password = os.getenv('POSTGRES_PASSWORD')
+    host = os.getenv('POSTGRES_HOST')
+    port = os.getenv('POSTGRES_PORT')
+    db_name = os.getenv('DATABASE_NAME')
+
+    db_url = f"postgresql://{user}:{password}@{host}:{port}/{db_name}"
+    engine = create_engine(db_url)
+
+    scryfall_df, event_df = extract()
+
+    #scryfall_df.to_sql(name = 'oracle_cards', con = engine, if_exists)
+    #enriched_cards = transform(test_df)
     #load()
 
 
@@ -16,12 +31,13 @@ def main():
 def extract():
     #Get list of all standard cards with appropriate data
     scryfall_data = utils.scryfall.get_scryfall_data()
+
     #Given URL is for large standard events of the last 2 months, easily exchanged with data for Modern
     #Maybe in the future
-    event_data = utils.mtgtop8.scrape_mtgtop8_data("https://www.mtgtop8.com/format?f=ST&meta=46&cp=", scryfall_data)
+    event_data = utils.mtgtop8.scrape_mtgtop8_data("https://www.mtgtop8.com/format?f=ST&meta=46&cp=")
     print(event_data.info())
     print(event_data.head())
-    return event_data
+    return scryfall_data, event_data
 
 
 def transform(card_df):
