@@ -2,6 +2,8 @@ import pandas as pd
 import requests
 from bs4 import BeautifulSoup
 
+
+#TODO Grab Event Date and finishing placement for each deck
 def scrape_mtgtop8_data(url_fragment):
     page_count = find_page_count(url_fragment)
     decks = []
