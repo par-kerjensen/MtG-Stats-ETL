@@ -1,9 +1,9 @@
 import pandas as pd
 import requests
 from bs4 import BeautifulSoup
+from datetime import datetime
 
 
-#TODO Grab Event Date and finishing placement for each deck
 def scrape_mtgtop8_data(url_fragment):
     page_count = find_page_count(url_fragment)
     decks = []
@@ -91,6 +91,10 @@ def get_decklist_from_link(url):
     #Navigates to title pane and finds event name
     event_name = soup.body.find('div', class_ = "event_title").text
 
+    #Navigates to side pane and finds date, converts to datetime object
+    date = soup.body.find('div', attrs = {'style': 'margin-bottom:5px;'}).text.split(' - ')[1]
+    date = datetime.strptime(date, '%d/%m/%y')
+
     #Navigates to title pane and finds player name
     player_name = soup.body.find('a', class_ = 'player_big').text
 
@@ -113,5 +117,5 @@ def get_decklist_from_link(url):
         entry[1] = entry[1].strip()
         if "/" in entry[1]:
             entry[1] = entry[1].split(" / ")[0]
-    deck = {"Name" : deck_name, "Event" : event_name, "Player": player_name, "Main Deck": maindeck_list, "Sideboard": sideboard_list}
+    deck = {"Name" : deck_name, "Event" : event_name, "Date" : date, "Player": player_name, "Main Deck": maindeck_list, "Sideboard": sideboard_list}
     return deck

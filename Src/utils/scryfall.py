@@ -33,6 +33,7 @@ def get_scryfall_data():
     #Add price columns to each row
     price_frame = pd.json_normalize(standard_cards['prices'])
     standard_cards = pd.merge(standard_cards, price_frame, left_index = True, right_index = True)
+    standard_cards['usd'] = pd.to_numeric(standard_cards['usd'], errors = 'coerce')
 
     #Trim to fields needed for analytics
     standard_cards = standard_cards[['name', 'released_at', 'layout', 'image_uris', 'mana_cost', 'cmc', 'type_line', 'oracle_text', 'power', 'toughness', 'colors', 'keywords', 'set', 'set_name', 'artist', 'card_faces', 'usd']]
