@@ -3,7 +3,7 @@ from extract import extract_data
 import pandas as pd
 
 
-#TODO create data warehouse schema in schemas file, properly integrate sqlalchemy into postgresql
+#TODO Transform tables and data into proper form to be loaded into PostGres database.
 def main():
 
     scryfall_df, event_df = extract_data()
