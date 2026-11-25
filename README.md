@@ -4,3 +4,4 @@ Python Based ETL extracting data on competitive Magic: The Gathering decks from 
 Here is the current WIP ERD Diagram of the warehouse.
 <img width="762" height="860" alt="image" src="https://github.com/user-attachments/assets/8378649f-0fe7-4dca-832a-755a84500a86" />
 
+
