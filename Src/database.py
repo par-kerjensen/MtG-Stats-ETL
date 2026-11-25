@@ -1,7 +1,7 @@
 import os
 from dotenv import load_dotenv
 from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker, DeclarativeBase
+from sqlalchemy.orm import sessionmaker
 
 load_dotenv('.env')
 user = os.getenv('POSTGRES_USER')
@@ -15,6 +15,3 @@ db_url = f"postgresql://{user}:{password}@{host}:{port}/{db_name}"
 engine = create_engine(db_url)
     
 local_session = sessionmaker(bind = engine, autoflush = False, autocommit = False)
-
-class Base(DeclarativeBase):
-    pass
