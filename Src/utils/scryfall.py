@@ -46,6 +46,10 @@ def get_scryfall_data():
     standard_cards = pd.merge(standard_cards, front_face, left_index = True, right_index = True)
     standard_cards = pd.merge(standard_cards, alt_face, left_index = True, right_index = True)
 
+    #Fix prepare and adventure card main name layout
+    mask = standard_cards['layout'].isin(['prepare', 'adventure'])
+    standard_cards.loc[mask, 'name'] = standard_cards.loc[mask, 'name'].str.split(' // ').str[0]
+
     #Trim to fields needed for analytics
     standard_cards = standard_cards[['name', 'released_at', 'layout', 'cmc', 'keywords', 'set', 'set_name', 'artist', 'usd', 'front_name', 'front_display', 'front_mana_cost', 'front_type_line', 'front_oracle_text', 'front_power', 'front_toughness', 'front_colors', 'alt_name', 'alt_display', 'alt_mana_cost', 'alt_type_line', 'alt_oracle_text', 'alt_power', 'alt_toughness', 'alt_colors']]
 

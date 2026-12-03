@@ -18,6 +18,10 @@ def scrape_mtgtop8_data(url_fragment):
                 decklist = get_decklist_from_link("https://mtgtop8.com/event" + deck)
                 if decklist is not None:
                     decks.append(decklist)
+                #TESTING, REMOVE LATER
+            
+        break
+    
     df = pd.DataFrame(decks)
     return df
 
@@ -86,22 +90,24 @@ def get_decklist_from_link(url):
 
     #Decklist stored as dictionary of card : count
     maindeck_list = [i.text for i in soup.find_all('div', attrs = {'style': 'margin:3px;flex:1;'})[0].find_all('div', class_ = "deck_line hover_tr")] + [i.text for i in soup.find_all('div', attrs = {'style': 'margin:3px;flex:1;'})[1].find_all('div', class_ = "deck_line hover_tr")]
-    maindeck_list = [i.split(" ", 1) for i in maindeck_list]
+    maindeck_list = [i.split(" ", 1)[::-1] for i in maindeck_list]
 
     #Removing excess whitespace, fixing name scheme of 'room' subtype cards, which aren't represented properly on mtgtop8
     for entry in maindeck_list:
-        entry[1] = entry[1].strip()
-        if "/" in entry[1]:
-            entry[1] = entry[1].split(" / ")[0]
+        entry[0] = entry[0].strip()
+        if "/" in entry[0]:
+            tmp_list = entry[0].split(" / ")
+            entry[0] = tmp_list[0] + ' // ' + tmp_list[1]
 
     #Sideboard stored as dictionary of card : count
     sideboard_list = [i.text for i in soup.find_all('div', attrs = {'style': 'margin:3px;flex:1;'})[2].find_all('div', class_ = "deck_line hover_tr")]
-    sideboard_list = [i.split(" ", 1) for i in sideboard_list]
+    sideboard_list = [i.split(" ", 1)[::-1] for i in sideboard_list]
 
     #Removing excess whitespace, fixing name scheme of 'room' subtype cards, which aren't represented properly on mtgtop8
     for entry in sideboard_list:
-        entry[1] = entry[1].strip()
-        if "/" in entry[1]:
-            entry[1] = entry[1].split(" / ")[0]
+        entry[0] = entry[0].strip()
+        if "/" in entry[0]:
+            tmp_list = entry[0].split(" / ")
+            entry[0] = tmp_list[0] + ' // ' + tmp_list[1]
     deck = {"Name" : deck_name, "Event" : event_name, "Date" : date, "Player": player_name, "Main Deck": maindeck_list, "Sideboard": sideboard_list}
     return deck
