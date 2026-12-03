@@ -19,7 +19,7 @@ def scrape_mtgtop8_data(url_fragment):
                 if decklist is not None:
                     decks.append(decklist)
                 #TESTING, REMOVE LATER
-            
+            break
         break
     
     df = pd.DataFrame(decks)

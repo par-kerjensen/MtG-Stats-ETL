@@ -53,5 +53,5 @@ def get_scryfall_data():
     #Trim to fields needed for analytics
     standard_cards = standard_cards[['name', 'released_at', 'layout', 'cmc', 'keywords', 'set', 'set_name', 'artist', 'usd', 'front_name', 'front_display', 'front_mana_cost', 'front_type_line', 'front_oracle_text', 'front_power', 'front_toughness', 'front_colors', 'alt_name', 'alt_display', 'alt_mana_cost', 'alt_type_line', 'alt_oracle_text', 'alt_power', 'alt_toughness', 'alt_colors']]
 
-    standard_cards = standard_cards.set_index('name').sort_values(by='name').rename(columns = {'usd': 'price'})
+    standard_cards = standard_cards.sort_values(by='name').rename(columns = {'usd': 'price'})
     return standard_cards
