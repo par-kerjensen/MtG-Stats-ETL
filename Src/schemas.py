@@ -1,7 +1,6 @@
 from datetime import datetime
 from sqlalchemy import String, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from sqlalchemy.ext.mutable import MutableDict
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from database import Base
 
@@ -9,20 +8,14 @@ from database import Base
 
 
 
-class Events(Base):
-    __tablename__ = 'Events_Dim'
-
-    id: Mapped[int] = mapped_column(primary_key = True)
-    name: Mapped[str] = mapped_column()
-    date: Mapped[datetime] = mapped_column()
-    players: Mapped[int] = mapped_column()
-
 class Decks(Base):
     __tablename__ = 'Decks_Dim'
 
-    id: Mapped[int] = mapped_column(primary_key = True)
+    id: Mapped[int] = mapped_column(primary_key = True, autoincrement = True)
     archetype: Mapped[str] = mapped_column()
-    player : Mapped[str] = mapped_column()
+    player: Mapped[str] = mapped_column()
+    event: Mapped[str] = mapped_column()
+    date: Mapped[datetime] = mapped_column()
 
 class Cards(Base):
     __tablename__ = 'Cards_Dim'
@@ -62,10 +55,9 @@ class Cards(Base):
 class DeckCards(Base):
     __tablename__ = 'Deck_Cards_Fact'
 
-    id: Mapped[int] = mapped_column(primary_key = True)
+    id: Mapped[int] = mapped_column(primary_key = True, autoincrement = True)
     deck: Mapped[int] = mapped_column(ForeignKey('Decks_Dim.id'))
     card: Mapped[int] = mapped_column(ForeignKey('Cards_Dim.id'))
-    event: Mapped[int] = mapped_column(ForeignKey('Events_Dim.id'))
     card_name: Mapped[str] = mapped_column()
     zone: Mapped[str] = mapped_column()
     quantity: Mapped[int] = mapped_column()

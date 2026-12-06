@@ -8,7 +8,7 @@ def scrape_mtgtop8_data(url_fragment):
     page_count = find_page_count(url_fragment)
     decks = []
     for i in range(1, page_count + 1):
-        print("fetching events on page")
+        print("fetching events on page " + str(i))
         event_links = get_events(url_fragment + str(i))
         for event in event_links:
             print("fetching decklist links from event")
@@ -19,7 +19,6 @@ def scrape_mtgtop8_data(url_fragment):
                 if decklist is not None:
                     decks.append(decklist)
                 #TESTING, REMOVE LATER
-            break
         break
     
     df = pd.DataFrame(decks)

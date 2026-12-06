@@ -24,4 +24,5 @@ class Base(DeclarativeBase):
     pass
 
 def start_database():
+    Base.metadata.drop_all(bind = engine)
     Base.metadata.create_all(bind = engine)
