@@ -50,8 +50,7 @@ def load_cards_dim(scryfall_df):
 
 
 def load_decks_dim(events_df):
-    events_df = events_df[['Name', 'Player', 'Event', 'Date']]
-    events_df = events_df.rename(columns = {'Name': 'archetype', 'Player': 'player', 'Event': 'event', 'Date': 'date'})
+    events_df = events_df[['archetype', 'event', 'date', 'player', 'deck_id']]
     batch_size = 1000
     events_df = events_df.astype(object).where(pd.notnull(events_df), None)
     simple_decks = events_df.to_dict(orient = 'records')
@@ -60,7 +59,7 @@ def load_decks_dim(events_df):
             batch = simple_decks[i : i + batch_size]
             stmt = insert(Decks).values(batch)
             stmt = stmt.on_conflict_do_update(
-                index_elements = {'id'},
+                index_elements = {'deck_id'},
                 set_ = {
                     'archetype': stmt.excluded.archetype,
                     'player': stmt.excluded.player,

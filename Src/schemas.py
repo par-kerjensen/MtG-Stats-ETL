@@ -16,6 +16,7 @@ class Decks(Base):
     player: Mapped[str] = mapped_column()
     event: Mapped[str] = mapped_column()
     date: Mapped[datetime] = mapped_column()
+    deck_id: Mapped[str] = mapped_column(unique = True)
 
 class Cards(Base):
     __tablename__ = 'Cards_Dim'

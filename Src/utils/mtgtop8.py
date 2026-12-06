@@ -1,5 +1,6 @@
 import pandas as pd
 import requests
+import hashlib
 from bs4 import BeautifulSoup
 from datetime import datetime
 
@@ -19,9 +20,11 @@ def scrape_mtgtop8_data(url_fragment):
                 if decklist is not None:
                     decks.append(decklist)
                 #TESTING, REMOVE LATER
+            break
         break
     
     df = pd.DataFrame(decks)
+    df['deck_id'] = df.apply(create_natural_key, axis = 1)
     return df
 
 def find_page_count(url_fragment):
@@ -50,7 +53,7 @@ def get_events(url):
         raise Exception(f'There was an error in getting the event links')
     soup = BeautifulSoup(response.text, "html.parser")
 
-    links = [a.get('href') for a in soup.table.find_all('table')[1].find_all('a', href = True)]
+    links = [a.get('href') for a in soup.table.find_all('table')[1].find_all('a', href = True, class_ = None)]
     return(links)
 
 
@@ -108,5 +111,11 @@ def get_decklist_from_link(url):
         if "/" in entry[0]:
             tmp_list = entry[0].split(" / ")
             entry[0] = tmp_list[0] + ' // ' + tmp_list[1]
-    deck = {"Name" : deck_name, "Event" : event_name, "Date" : date, "Player": player_name, "Main Deck": maindeck_list, "Sideboard": sideboard_list}
+
+    deck = {"archetype" : deck_name, "event" : event_name, "date" : date, "player": player_name, "url": url, "main_deck": maindeck_list, "sideboard": sideboard_list}
     return deck
+
+def create_natural_key(row):
+    str = f'{row['archetype']}|{row['url']}|{row['date']}|{row['player']}'
+    hash = hashlib.sha256(str.encode('utf-8')).hexdigest()[:16]
+    return hash
