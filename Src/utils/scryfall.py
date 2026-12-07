@@ -46,8 +46,8 @@ def get_scryfall_data():
     standard_cards = pd.merge(standard_cards, front_face, left_index = True, right_index = True)
     standard_cards = pd.merge(standard_cards, alt_face, left_index = True, right_index = True)
 
-    #Fix prepare and adventure card main name layout
-    mask = standard_cards['layout'].isin(['prepare', 'adventure'])
+    #Fix prepare, adventure, transform, and mdfc name layout
+    mask = standard_cards['layout'].isin(['prepare', 'adventure', 'transform', 'modal_dfc'])
     standard_cards.loc[mask, 'name'] = standard_cards.loc[mask, 'name'].str.split(' // ').str[0]
 
     #Trim to fields needed for analytics

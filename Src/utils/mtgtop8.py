@@ -19,12 +19,10 @@ def scrape_mtgtop8_data(url_fragment):
                 decklist = get_decklist_from_link("https://mtgtop8.com/event" + deck)
                 if decklist is not None:
                     decks.append(decklist)
-                #TESTING, REMOVE LATER
-            break
-        break
     
     df = pd.DataFrame(decks)
-    df['deck_id'] = df.apply(create_natural_key, axis = 1)
+    df['deck'] = df.apply(create_natural_key, axis = 1)
+    df = df.drop_duplicates(subset = ['deck'])
     return df
 
 def find_page_count(url_fragment):

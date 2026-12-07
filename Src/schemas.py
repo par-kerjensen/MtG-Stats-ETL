@@ -16,14 +16,14 @@ class Decks(Base):
     player: Mapped[str] = mapped_column()
     event: Mapped[str] = mapped_column()
     date: Mapped[datetime] = mapped_column()
-    deck_id: Mapped[str] = mapped_column(unique = True)
+    deck: Mapped[str] = mapped_column(unique = True)
 
 class Cards(Base):
     __tablename__ = 'Cards_Dim'
 
     #Top level data found in every card
     id: Mapped[int] = mapped_column(primary_key = True, autoincrement = True)
-    name: Mapped[str] = mapped_column()
+    name: Mapped[str] = mapped_column(unique = True)
     released_at: Mapped[datetime] = mapped_column()
     layout: Mapped[str] = mapped_column()
     cmc: Mapped[float] = mapped_column()
@@ -59,6 +59,7 @@ class DeckCards(Base):
     id: Mapped[int] = mapped_column(primary_key = True, autoincrement = True)
     deck: Mapped[int] = mapped_column(ForeignKey('Decks_Dim.id'))
     card: Mapped[int] = mapped_column(ForeignKey('Cards_Dim.id'))
-    card_name: Mapped[str] = mapped_column()
+    #unsure if needed as card_name is already a part of cards_dim
+    #card_name: Mapped[str] = mapped_column()
     zone: Mapped[str] = mapped_column()
     quantity: Mapped[int] = mapped_column()
