@@ -1,7 +1,5 @@
 # MtG-Stats-ETL
-Python Based ETL extracting data on competitive Magic: The Gathering decks from mtgtop8 (and others sources in future) to glean insights about the current metagame of the standard format (and others in future). 
+Python based ETL extracting data from mtgtop8 via scraping to look at trends in deck building for the standard MtG format (and others later)
 
-Here is the current WIP ERD Diagram of the warehouse.
-<img width="762" height="860" alt="image" src="https://github.com/user-attachments/assets/8378649f-0fe7-4dca-832a-755a84500a86" />
-
-
+Here is the ERD Diagram of the warehouse
+<img width="1108" height="786" alt="image" src="https://github.com/user-attachments/assets/452dcf4a-c423-43c3-880c-6f96e325193c" />
