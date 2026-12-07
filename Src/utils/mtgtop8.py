@@ -80,6 +80,9 @@ def get_decklist_from_link(url):
 
     title = soup.body.find('a', class_ = 'player_big').parent.text.split()
     deck_name = " ".join(title[1:-2])
+    if '-' in deck_name:
+        deck_name = deck_name.split('-')[0].strip()
+        print('Stripping hypen!')
 
     event_name = soup.body.find('div', class_ = "event_title").text
 
