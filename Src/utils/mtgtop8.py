@@ -1,5 +1,6 @@
 import pandas as pd
 import requests
+import hashlib
 from bs4 import BeautifulSoup
 from datetime import datetime
 
@@ -8,7 +9,7 @@ def scrape_mtgtop8_data(url_fragment):
     page_count = find_page_count(url_fragment)
     decks = []
     for i in range(1, page_count + 1):
-        print("fetching events on page")
+        print("fetching events on page " + str(i))
         event_links = get_events(url_fragment + str(i))
         for event in event_links:
             print("fetching decklist links from event")
@@ -18,11 +19,10 @@ def scrape_mtgtop8_data(url_fragment):
                 decklist = get_decklist_from_link("https://mtgtop8.com/event" + deck)
                 if decklist is not None:
                     decks.append(decklist)
-                #TESTING, REMOVE LATER
-            
-        break
     
     df = pd.DataFrame(decks)
+    df['deck'] = df.apply(create_natural_key, axis = 1)
+    df = df.drop_duplicates(subset = ['deck'])
     return df
 
 def find_page_count(url_fragment):
@@ -51,7 +51,7 @@ def get_events(url):
         raise Exception(f'There was an error in getting the event links')
     soup = BeautifulSoup(response.text, "html.parser")
 
-    links = [a.get('href') for a in soup.table.find_all('table')[1].find_all('a', href = True)]
+    links = [a.get('href') for a in soup.table.find_all('table')[1].find_all('a', href = True, class_ = None)]
     return(links)
 
 
@@ -80,6 +80,9 @@ def get_decklist_from_link(url):
 
     title = soup.body.find('a', class_ = 'player_big').parent.text.split()
     deck_name = " ".join(title[1:-2])
+    if '-' in deck_name:
+        deck_name = deck_name.split('-')[0].strip()
+        print('Stripping hypen!')
 
     event_name = soup.body.find('div', class_ = "event_title").text
 
@@ -109,5 +112,11 @@ def get_decklist_from_link(url):
         if "/" in entry[0]:
             tmp_list = entry[0].split(" / ")
             entry[0] = tmp_list[0] + ' // ' + tmp_list[1]
-    deck = {"Name" : deck_name, "Event" : event_name, "Date" : date, "Player": player_name, "Main Deck": maindeck_list, "Sideboard": sideboard_list}
+
+    deck = {"archetype" : deck_name, "event" : event_name, "date" : date, "player": player_name, "url": url, "main_deck": maindeck_list, "sideboard": sideboard_list}
     return deck
+
+def create_natural_key(row):
+    str = f'{row['archetype']}|{row['url']}|{row['date']}|{row['player']}'
+    hash = hashlib.sha256(str.encode('utf-8')).hexdigest()[:16]
+    return hash
